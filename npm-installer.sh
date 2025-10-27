@@ -9,6 +9,11 @@
 START_PATH="${1:-$(pwd)}"
 LOG_FILE="${2:-npm-install-log.txt}"
 
+# Resolve START_PATH to an absolute path to prevent issues with relative paths
+if [ -d "$START_PATH" ]; then
+    START_PATH="$(cd "$START_PATH" && pwd)"
+fi
+
 # Colors for output
 RED='\033[0;31m'
 GREEN='\033[0;32m'
